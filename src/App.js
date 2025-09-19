@@ -17,7 +17,7 @@ function App() {
   return (
     <div className="App">
       
-       <BrowserRouter>
+       <HashRouter>
       <nav>
         <Link to="/"></Link> 
         <Link to="/register"></Link> 
@@ -44,7 +44,7 @@ function App() {
         <Route path="/Addmovie" element={<Addmovie />} />
          <Route path="/Editmovie" element={<Editmovie />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
     </div>
   );
 }

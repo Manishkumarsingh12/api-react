@@ -1,0 +1,41 @@
+a
+{
+    text-decoration: none;
+    color: rgb(1, 102, 255);
+    font-weight: 80px;
+}
+a:hover
+{
+    color: blue;
+}
+
+.sidebar
+{
+    background-color: rgb(175, 174, 174);
+    border: 1px solid gray;
+}
+
+.header
+{
+    background-color: rgb(133, 131, 131);
+    color: white;
+}
+
+
+
+.sidebar-text {
+  color: white !important;
+  padding: 5px 20px;
+  display: block;
+}
+
+.sidebar-text:hover {
+  background-color: rgb(223, 220, 220) !important;
+  color: white !important;
+}
+
+
+.sidebar-text.active {
+  background-color: blue !important;
+  color: white !important;
+}

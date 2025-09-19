@@ -1,23 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+  import './App.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Nextpage from './pages/Nextpage';
+import Profile from './pages/Profile';
+import Updateinfo from './pages/Updateinfo';
+import Changepassword from './pages/Changepassword';
+import Showmovie from './pages/Showmovie';
+import Addmovie from './pages/Addmovie';
+import Editmovie from './pages/Editmovie';
+
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      
+       <BrowserRouter>
+      <nav>
+        <Link to="/"></Link> 
+        <Link to="/register"></Link> 
+        <Link to="/register"></Link> 
+         <Link to="/dashboard"></Link> 
+        <Link to="/nextpage"></Link> 
+        <Link to="/profile"></Link> 
+        <Link to="/updateinfo"></Link> 
+        <Link to="/Changepassword"></Link> 
+        <Link to="/addmovie"></Link> 
+        <Link to="/Showmovie"></Link>
+        <Link to="/Editmovie"></Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/nextpage" element={<Nextpage />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/updateinfo" element={<Updateinfo />} />
+        <Route path="/changepassword" element={<Changepassword />} />
+        <Route path="/Showmovie" element={<Showmovie />} />
+        <Route path="/Addmovie" element={<Addmovie />} />
+         <Route path="/Editmovie" element={<Editmovie />} />
+      </Routes>
+    </BrowserRouter>
     </div>
   );
 }

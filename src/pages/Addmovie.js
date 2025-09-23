@@ -31,7 +31,7 @@ const Addmovie = () => {
     releaseDate: "",
     language: "",
     country: "",
-    posterUrl: "https://akm-img-a-in.tosshub.com/indiatoday/images/misc/MOTN-Cinema-Feb4-2.jpg",
+    posterUrl: "",
     trailerUrl: "",
     budget: "",
     boxOffice: "",
@@ -77,7 +77,7 @@ const Addmovie = () => {
         releaseDate: "",
         language: "",
         country: "",
-        posterUrl: "https://akm-img-a-in.tosshub.com/indiatoday/images/misc/MOTN-Cinema-Feb4-2.jpg",
+        posterUrl: "",
         trailerUrl: "",
         budget: "",
         boxOffice: "",
@@ -191,19 +191,8 @@ const Addmovie = () => {
                     <option value="Other">Other</option>
                   </select>
                 </div>
-                {/* Poster & Trailer */}
-                <div className="col-md-6">
-                  <label className="form-label fw-semibold">Poster URL</label>
-                  <input
-                    type="text"
-                    value={input.posterUrl}
-                    onChange={handleChange}
-                    name="posterUrl"
-                    className="form-control"
-                    placeholder="https://image..."
-                  />
-                </div>
-                <div className="col-md-6">
+
+                 <div className="col-md-6">
                   <label className="form-label fw-semibold">Trailer URL</label>
                   <input
                     type="text"
@@ -214,6 +203,27 @@ const Addmovie = () => {
                     placeholder="https://youtube.com/..."
                   />
                 </div>
+
+                 {/* {Image Show} */}
+                 <div className="col-md-5">
+                   <label className="form-label fw-semibold">Poster URL</label>
+                   <input
+                     type="text"
+                     value={input.posterUrl}
+                     onChange={handleChange}
+                     name="posterUrl"
+                     className="form-control"
+                     placeholder="https://image..."
+                   /> 
+                 </div>
+                 <div className="col-md-1">
+                     <img
+                     src={input.posterUrl || "../assets/image.png"}
+                     style={{ width: "100px", height: "80px", objectFit: "cover", border: "none" }}
+                   />
+                 </div>
+
+               
                 {/* Budget, BoxOffice, Rating */}
                 <div className="col-md-4">
                   <label className="form-label fw-semibold">Budget ($)</label>
@@ -301,7 +311,7 @@ const Addmovie = () => {
                   />
                 </div>
                 <div className="col-md-4">
-                  <label className="form-label fw-semibold">Year</label>
+                  <label className="form-label fw-semibold">Cast to number</label>
                   <input
                     type="number"
                     value={input.awards[0].year}

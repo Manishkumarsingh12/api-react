@@ -9,6 +9,7 @@ import { getSingleMovie, updateRecord } from "../api/movie";
 const Editmovie = () => {
   const [showSidebar, setShowSidebar] = useState(false);
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
+  const [loading, setLoading] = useState(true);
 
   // Handle screen resize for sidebar
   useEffect(() => {
@@ -63,9 +64,22 @@ const Editmovie = () => {
         console.error("Failed to fetch movie:", err);
         toast.error("Failed to load movie details!");
       }
+      finally{
+            setLoading(false);
+      }
     };
     if (editmovie_id) fetchMovie();
   }, [editmovie_id]);
+
+
+    if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <p>Loading movie details...</p>
+      </div>
+    );
+  }
+
 
   // Simple field change
   const handleChange = (e) => {
@@ -137,14 +151,6 @@ const Editmovie = () => {
       toast.error(err.response?.data?.message || "Failed to update movie!");
     }
   };
-
-  if (!input || !input.title) {
-    return (
-      <div className="d-flex justify-content-center align-items-center vh-100">
-        <p>Loading movie details...</p>
-      </div>
-    );
-  }
 
   return (
     <>
@@ -290,17 +296,6 @@ const Editmovie = () => {
                   </select>
                 </div>
 
-                <div className="col-md-6">
-                  <label className="form-label fw-semibold">Poster URL</label>
-                  <input
-                    type="text"
-                    value={input.posterUrl}
-                    onChange={handleChange}
-                    name="posterUrl"
-                    className="form-control"
-                    placeholder="https://example.com/poster.jpg"
-                  />
-                </div>
 
                 <div className="col-md-6">
                   <label className="form-label fw-semibold">Trailer URL</label>
@@ -313,6 +308,25 @@ const Editmovie = () => {
                     placeholder="https://youtube.com/..."
                   />
                 </div>
+
+                 {/* {Image Show} */}
+                 <div className="col-md-4">
+                   <label className="form-label fw-semibold">Poster URL</label>
+                    <input
+                    type="text"
+                    value={input.posterUrl}
+                    onChange={handleChange}
+                    name="posterUrl"
+                    className="form-control"
+                    placeholder="https://example.com/poster.jpg"
+                  />
+                 </div>
+                 <div className="col-md-2">
+                     <img
+                     src={input.posterUrl || "../assets/image.png"}
+                     style={{ width: "150px", height: "80px", objectFit: "cover", border: "none" }}
+                   />
+                 </div>
 
                 {/* Numbers */}
                 <div className="col-md-4">

@@ -49,7 +49,7 @@ export const getSinglMovies = async (movieId) => {
 //Delete 
 export const deleteMovie = async (id) => {
   const token = localStorage.getItem("token");
-  console.log("Deleting movie:", id, "with token:", token); // 👀 debug
+ // console.log("Deleting movie:", id, "with token:", token); // 👀 debug
   return api.delete(`/movies/${id}`, {
     headers: {
       Authorization: `Bearer ${token}`,

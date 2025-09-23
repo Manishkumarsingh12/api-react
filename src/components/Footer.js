@@ -1,5 +1,6 @@
 import React from "react";
 import "./allcss.css";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -9,12 +10,12 @@ const Footer = () => {
         <h4 className="text-center text-white"></h4>
       </div>
 
-      <div className="card-body d-flex justify-content-center gap-4">
-        <a href="/" className="text-white text-decoration-none">Home</a>
-        <a href="/about" className="text-white text-decoration-none">About</a>
-        <a href="/contact" className="text-white text-decoration-none">Contact</a>
-        <a href="/login" className="text-white text-decoration-none">Login</a>
-        <a href="/register" className="text-white text-decoration-none">Register</a>
+          <div className="card-body d-flex justify-content-center gap-4 mx-3">
+        <Link to="/dashboard" className="text-white text-decoration-none">Dashboard</Link>
+        <Link to="/profile " className="text-white text-decoration-none">Profile Page</Link>
+        <Link to="/addmovie" className="text-white text-decoration-none">Add Movie</Link>
+        <Link to="/" className="text-white text-decoration-none">Login</Link>
+        <Link to="/changepassword" className="text-white text-decoration-none">Change Password</Link>
       </div>
 
       <div className="card-footer text-white">

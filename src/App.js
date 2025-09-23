@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-import { HashRouter, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
 import Nextpage from './pages/Nextpage';
 import Profile from './pages/Profile';
 import Updateinfo from './pages/Updateinfo';
@@ -14,6 +14,12 @@ import Editmovie from './pages/Editmovie';
 
 
 function App() {
+
+    const ProtectedRoute = ({ children }) => {
+    const isAuth = localStorage.getItem("token"); // check login status
+    return isAuth ? children : <Navigate to="/" replace />; // redirect to login if not auth
+  };
+
   return (
     <div className="App">
       
@@ -35,7 +41,13 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        {/* <Route path="/dashboard" element={<Dashboard />} /> */}
+         <Route  path="/dashboard" element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
         <Route path="/nextpage" element={<Nextpage />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/updateinfo" element={<Updateinfo />} />
@@ -50,3 +62,4 @@ function App() {
 }
 
 export default App;
+

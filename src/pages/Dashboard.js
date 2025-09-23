@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
 import { getMovies, deleteMovie, latestMovie, topRatedMovie } from "../api/movie";
 import toast from "react-hot-toast";
+import ReactPlayer from "react-player";
 
 const Dashboard = () => {
   const [showSidebar, setShowSidebar] = useState(false);
@@ -14,6 +15,8 @@ const Dashboard = () => {
   const [records, setRecords] = useState([]);
   const [allRecords, setAllRecords] = useState([]);
   const [selectedGenre, setSelectedGenre] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [playingVideoId, setPlayingVideoId] = useState(null); // Track which video is playing
 
   // Handle screen resize
   useEffect(() => {
@@ -35,6 +38,8 @@ const Dashboard = () => {
         setAllRecords(result.data.data);
       } catch (err) {
         console.error("Failed to fetch movies:", err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchMovies();
@@ -55,15 +60,11 @@ const Dashboard = () => {
     }
   };
 
-  // latest movies 
+  // Latest movies
   const handleLatest = async () => {
     try {
       const result = await latestMovie();
-      if (result.data.success) {
-        setRecords(result.data.data);
-      } else {
-        setRecords([]);
-      }
+      setRecords(result.data.success ? result.data.data : []);
     } catch (err) {
       toast.error("Failed to fetch latest movies!");
       console.error(err);
@@ -71,15 +72,11 @@ const Dashboard = () => {
     }
   };
 
-  // top-rated movies 
+  // Top-rated movies
   const handleTopRated = async () => {
     try {
       const result = await topRatedMovie();
-      if (result.data.success) {
-        setRecords(result.data.data);
-      } else {
-        setRecords([]);
-      }
+      setRecords(result.data.success ? result.data.data : []);
     } catch (err) {
       toast.error("Failed to fetch top-rated movies!");
       console.error(err);
@@ -107,21 +104,49 @@ const Dashboard = () => {
     }
   }, [selectedGenre, allRecords]);
 
+  if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <p>Loading movie details...</p>
+      </div>
+    );
+  }
+
+
+  //Video
+//   const getEmbedUrl = (url) => {
+//   if (!url) return "";
+//   const videoId = url.split("v=")[1];
+//   return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+// };
+
+const getEmbedUrl = (url) => {
+  if (!url) return "";
+  const videoId = url.includes("v=") 
+    ? url.split("v=")[1].split("&")[0] // handles extra params
+    : url.split("/").pop(); // in case it's already a short link
+  return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0`;
+};
+
+
   return (
     <div className="d-flex flex-column min-vh-100">
       <Header toggleSidebar={() => setShowSidebar(!showSidebar)} />
+
       <div className="d-flex flex-grow-1" style={{ marginTop: "56px" }}>
         <Sidebar
           showSidebar={showSidebar}
           toggleSidebar={() => setShowSidebar(!showSidebar)}
         />
+
         <main
           className="flex-grow-1 p-4 bg-light"
-          style={{ marginLeft: isDesktop ? "220px" : "0" }}
+          style={{
+            marginLeft: isDesktop ? "220px" : "0",
+            transition: "margin 0.3s",
+          }}
         >
-          <h2 className="text-center text-primary m-4 fw-bold">
-            Movie Dashboard
-          </h2>
+          <h2 className="text-center text-primary m-4 fw-bold">Movie Dashboard</h2>
 
           {/* Filters */}
           <div className="card shadow-sm p-3 mb-4">
@@ -139,7 +164,8 @@ const Dashboard = () => {
                 <select
                   className="form-select"
                   value={selectedGenre}
-                  onChange={(e) => setSelectedGenre(e.target.value)}>
+                  onChange={(e) => setSelectedGenre(e.target.value)}
+                >
                   <option value="">Filter by Genre</option>
                   {allRecords
                     .map((m) => m.genre?.[0])
@@ -176,18 +202,44 @@ const Dashboard = () => {
               records.map((elem) => (
                 <div className="col" key={elem._id}>
                   <div className="card shadow-lg h-100 border-0 rounded-3 overflow-hidden">
-                    <img
-                      src={elem.posterUrl}
-                      className="card-img-top"
-                      alt={elem.title}
-                      height="250"
-                      style={{ objectFit: "cover" }}
-                    />
+                    <div
+                      className="card-img-wrapper position-relative"
+                      style={{ height: "250px", cursor: "pointer" }}
+                      onClick={() =>
+                        setPlayingVideoId(
+                          playingVideoId === elem._id ? null : elem._id
+                        )
+                      }
+                    >
+                      {playingVideoId !== elem._id && (
+                        <i className="fa-solid fa-circle-play play-icons"></i>
+                      )}
+
+
+                     {playingVideoId === elem._id ? (  
+                       <iframe
+                       width="430"
+                       height="250"
+                       src={getEmbedUrl(elem.trailerUrl)}
+                       title="YouTube video player"
+                       frameBorder="0"
+                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                       allowFullScreen
+                     ></iframe>
+                     ) : (
+                       <img
+                         src={elem.posterUrl}
+                         alt={elem.title}
+                         className="card-img-top"
+                         style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                       />
+                     )}
+                    </div>
+
                     <div className="card-body d-flex flex-column">
                       <h5 className="card-title text-dark">{elem.title}</h5>
                       <p className="text-muted mb-2">
-                        Director:{" "}
-                        <span className="fw-semibold">{elem.director}</span>
+                        Director: <span className="fw-semibold">{elem.director}</span>
                       </p>
                       <p className="text-secondary small">
                         {elem.description?.substring(0, 80)}...
@@ -217,23 +269,24 @@ const Dashboard = () => {
                 </div>
               ))
             ) : (
-              <p className="text-center mt-4 fw-bold text-danger">
-                No results found
-              </p>
+              <p className="text-center mt-4 fw-bold text-danger">No results found</p>
             )}
           </div>
-          <a href="#" className="rounded-circle border bg-primary text-white p-3 shadow position-fixed"
-            style={{ bottom: "20px", right: "20px", zIndex: 1000 }} >
+
+          {/* Scroll to Top */}
+          <a
+            href="#"
+            className="rounded-circle border bg-primary text-white p-3 shadow position-fixed"
+            style={{ bottom: "20px", right: "20px", zIndex: 1000 }}
+          >
             <i className="fa-solid fa-arrow-up"></i>
           </a>
         </main>
       </div>
+
       <Footer />
     </div>
   );
 };
 
 export default Dashboard;
-
-
-       

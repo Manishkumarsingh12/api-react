@@ -21,7 +21,38 @@
   color: brown;
 }
 
-.product-color
-{
-  
+.card-img-wrapper {
+  position: relative;
+}
+
+.play-icons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60px;
+  color: rgb(223, 219, 219);
+  cursor: pointer;
+  display: none; 
+  transition: color 0.3s, transform 0.3s;
+}
+
+
+.card-img-wrapper:hover .play-icons {
+  display: block;
+  color: rgb(65, 151, 231);
+  transform: translate(-50%, -50%) scale(0.9); /* optional zoom */
+}
+
+
+.image-icon {
+  color: white;
+  font-size: 70px;
+  position: absolute;
+  z-index: 2;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.poster-container:hover .image-icon {
+  opacity: 0; /* hide icon on hover */
 }

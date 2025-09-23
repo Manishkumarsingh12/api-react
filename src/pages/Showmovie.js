@@ -1,3 +1,4 @@
+// src/pages/Showmovie.jsx
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import Header from "../components/Header";
@@ -13,6 +14,7 @@ const Showmovie = () => {
   const [showSidebar, setShowSidebar] = useState(false);
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
   const [showRecord, setShowRecord] = useState(null);
+  const [playingVideoId, setPlayingVideoId] = useState(null);
 
   // Handle window resize
   useEffect(() => {
@@ -46,6 +48,14 @@ const Showmovie = () => {
     );
   }
 
+  const getEmbedUrl = (url) => {
+    if (!url) return "";
+    const videoId = url.includes("v=")
+      ? url.split("v=")[1].split("&")[0] // handles extra params
+      : url.split("/").pop(); // in case it's already a short link
+    return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0`;
+  };
+
   return (
     <div className="d-flex flex-column min-vh-100 bg-light">
       <Header toggleSidebar={() => setShowSidebar(!showSidebar)} />
@@ -63,14 +73,42 @@ const Showmovie = () => {
             <div className="col-lg-10 col-md-11">
               <div className="card shadow-lg border-0 rounded-4 overflow-hidden">
                 <div className="row g-0">
-                  {/* Poster Section */}
-                  <div className="col-md-4 bg-dark d-flex align-items-center">
-                    <img
-                      src={showRecord.posterUrl}
-                      className="img-fluid rounded-start w-100"
-                      alt={showRecord.title || "Movie Poster"}
-                      style={{ objectFit: "cover", height: "100%" }}
-                    />
+                  {/* Poster / Video Section */}
+                  <div
+                    className="col-md-4 bg-dark d-flex align-items-center justify-content-center position-relative"
+                    style={{ cursor: "pointer" }}
+                    onClick={() =>
+                      setPlayingVideoId(
+                        playingVideoId === showRecord._id ? null : showRecord._id
+                      )
+                    }
+                  >
+                    {playingVideoId !== showRecord._id && (
+                      <i className="fa-solid fa-circle-play play-icons position-absolute text-white fs-1"></i>
+                    )}
+
+                    {playingVideoId !== showRecord._id && (
+                     <i className="fa-solid fa-circle-play image-icon"></i>
+                    )}
+
+                    {playingVideoId === showRecord._id ? (
+                      <iframe
+                        width="100%"
+                        height="450"
+                        src={getEmbedUrl(showRecord.trailerUrl)}
+                        title="YouTube video player"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      ></iframe>
+                    ) : (
+                      <img
+                        src={showRecord.posterUrl}
+                        className="img-fluid rounded-start w-100"
+                        alt={showRecord.title || "Movie Poster"}
+                        style={{ objectFit: "cover", height: "100%" }}
+                      />
+                    )}
                   </div>
 
                   {/* Details Section */}
@@ -87,43 +125,41 @@ const Showmovie = () => {
                       <div className="row mb-3">
                         <div className="col-md-6 mb-2">
                           <strong className="text-secondary">Director:</strong>{" "}
-                          <span>{showRecord.director }</span>
+                          <span>{showRecord.director}</span>
                         </div>
                         <div className="col-md-6 mb-2">
                           <strong className="text-secondary">Genre:</strong>{" "}
-                          <span>{showRecord.genre }</span>
+                          <span>{showRecord.genre}</span>
                         </div>
                       </div>
 
                       <div className="row mb-3">
                         <div className="col-md-6 mb-2">
                           <strong className="text-secondary">Language:</strong>{" "}
-                          <span>{showRecord.language }</span>
+                          <span>{showRecord.language}</span>
                         </div>
                         <div className="col-md-6 mb-2">
                           <strong className="text-secondary">Country:</strong>{" "}
-                          <span>{showRecord.country }</span>
+                          <span>{showRecord.country}</span>
                         </div>
                       </div>
 
                       {/* Cast Info */}
                       {showRecord.cast && (
-                        <>
-                          <div className="row mb-3">
-                            <div className="col-md-6 mb-2">
-                              <strong className="text-secondary">
-                                Cast Name:
-                              </strong>{" "}
-                              <span>{showRecord.cast.name }</span>
-                            </div>
-                            <div className="col-md-6 mb-2">
-                              <strong className="text-secondary">
-                                Cast Role:
-                              </strong>{" "}
-                              <span>{showRecord.cast.role }</span>
-                            </div>
+                        <div className="row mb-3">
+                          <div className="col-md-6 mb-2">
+                            <strong className="text-secondary">
+                              Cast Name:
+                            </strong>{" "}
+                            <span>{showRecord.cast.name}</span>
                           </div>
-                        </>
+                          <div className="col-md-6 mb-2">
+                            <strong className="text-secondary">
+                              Cast Role:
+                            </strong>{" "}
+                            <span>{showRecord.cast.role}</span>
+                          </div>
+                        </div>
                       )}
 
                       {/* Budget & Box Office */}
